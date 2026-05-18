@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apply - JobPortal</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <h1>JobPortal</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Jobs</a></li>
+                <li><a href="apply.html" class="active">Apply</a></li>
+                <li><a href="profile.html">Profile</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Apply Section -->
+    <section class="apply-section">
+        <div class="container">
+            <div class="apply-form-wrapper">
+                <h2>Apply for a Job</h2>
+                <form id="applicationForm" class="application-form">
+                    <div class="form-group">
+                        <label for="jobSelect">Select Job Position:</label>
+                        <select id="jobSelect" required>
+                            <option value="">Choose a job...</option>
+                            <!-- Options will be populated by JavaScript -->
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="fullName">Full Name:</label>
+                        <input type="text" id="fullName" name="fullName" required placeholder="Enter your full name">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Email Address:</label>
+                            <input type="email" id="email" name="email" required placeholder="your@email.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number:</label>
+                            <input type="tel" id="phone" name="phone" required placeholder="(123) 456-7890">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="location">Current Location:</label>
+                            <input type="text" id="location" name="location" required placeholder="City, State">
+                        </div>
+                        <div class="form-group">
+                            <label for="experience">Years of Experience:</label>
+                            <input type="number" id="experience" name="experience" min="0" max="70" required placeholder="0">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="education">Education Level:</label>
+                        <select id="education" required>
+                            <option value="">Select education level...</option>
+                            <option value="High School">High School</option>
+                            <option value="Bachelor's">Bachelor's Degree</option>
+                            <option value="Master's">Master's Degree</option>
+                            <option value="PhD">PhD</option>
+                            <option value="Certification">Professional Certification</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="skills">Skills (comma-separated):</label>
+                        <input type="text" id="skills" name="skills" required placeholder="e.g., JavaScript, React, Node.js">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="coverLetter">Cover Letter:</label>
+                        <textarea id="coverLetter" name="coverLetter" rows="6" required placeholder="Tell us why you're interested in this position..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="resume">Upload Resume (PDF):</label>
+                        <input type="file" id="resume" name="resume" accept=".pdf" required>
+                    </div>
+
+                    <div class="form-group checkbox">
+                        <input type="checkbox" id="agree" name="agree" required>
+                        <label for="agree">I agree to the terms and conditions</label>
+                    </div>
+
+                    <button type="submit" class="btn-primary">Submit Application</button>
+                    <button type="reset" class="btn-secondary">Clear Form</button>
+                </form>
+
+                <div id="successMessage" class="success-message" style="display: none;">
+                    <h3>✓ Application Submitted Successfully!</h3>
+                    <p>Thank you for applying. We will review your application and contact you soon.</p>
+                    <a href="index.html" class="btn-primary">Back to Jobs</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 JobPortal. All rights reserved.</p>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

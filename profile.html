@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - JobPortal</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <h1>JobPortal</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Jobs</a></li>
+                <li><a href="apply.html">Apply</a></li>
+                <li><a href="profile.html" class="active">Profile</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Profile Section -->
+    <section class="profile-section">
+        <div class="container">
+            <div class="profile-wrapper">
+                <!-- Profile Header -->
+                <div class="profile-header">
+                    <div class="profile-avatar">
+                        <img src="https://via.placeholder.com/150" alt="Profile Avatar">
+                    </div>
+                    <div class="profile-info">
+                        <h2 id="profileName">John Doe</h2>
+                        <p id="profileTitle" class="profile-title">Senior Software Developer</p>
+                        <p id="profileLocation" class="profile-location">📍 San Francisco, CA</p>
+                    </div>
+                    <button id="editProfileBtn" class="btn-primary">Edit Profile</button>
+                </div>
+
+                <!-- Profile Content -->
+                <div class="profile-content">
+                    <!-- Left Column -->
+                    <div class="profile-left">
+                        <!-- About Section -->
+                        <div class="profile-card">
+                            <h3>About</h3>
+                            <p id="profileBio">Passionate developer with 5+ years of experience building web applications. Skilled in JavaScript, React, and Node.js.</p>
+                        </div>
+
+                        <!-- Skills Section -->
+                        <div class="profile-card">
+                            <h3>Skills</h3>
+                            <div id="skillsContainer" class="skills-tags">
+                                <span class="skill-tag">JavaScript</span>
+                                <span class="skill-tag">React</span>
+                                <span class="skill-tag">Node.js</span>
+                                <span class="skill-tag">MongoDB</span>
+                                <span class="skill-tag">REST APIs</span>
+                            </div>
+                        </div>
+
+                        <!-- Education Section -->
+                        <div class="profile-card">
+                            <h3>Education</h3>
+                            <div class="education-item">
+                                <h4>Bachelor of Science in Computer Science</h4>
+                                <p>University of California, Berkeley</p>
+                                <p class="date">Graduated: 2018</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column -->
+                    <div class="profile-right">
+                        <!-- Experience Section -->
+                        <div class="profile-card">
+                            <h3>Experience</h3>
+                            <div class="experience-item">
+                                <div class="exp-header">
+                                    <h4>Senior Software Developer</h4>
+                                    <span class="date">2021 - Present</span>
+                                </div>
+                                <p class="exp-company">Tech Innovators Inc.</p>
+                                <p class="exp-description">Led development of scalable web applications, mentored junior developers, and improved system performance by 40%.</p>
+                            </div>
+
+                            <div class="experience-item">
+                                <div class="exp-header">
+                                    <h4>Full Stack Developer</h4>
+                                    <span class="date">2019 - 2021</span>
+                                </div>
+                                <p class="exp-company">Digital Solutions Ltd.</p>
+                                <p class="exp-description">Developed and maintained multiple client-facing web applications using React and Node.js.</p>
+                            </div>
+
+                            <div class="experience-item">
+                                <div class="exp-header">
+                                    <h4>Junior Developer</h4>
+                                    <span class="date">2018 - 2019</span>
+                                </div>
+                                <p class="exp-company">StartUp Co.</p>
+                                <p class="exp-description">Built responsive web pages and contributed to backend API development.</p>
+                            </div>
+                        </div>
+
+                        <!-- Applications Section -->
+                        <div class="profile-card">
+                            <h3>Recent Applications</h3>
+                            <div id="applicationsContainer">
+                                <div class="application-item">
+                                    <h4>Senior Developer</h4>
+                                    <p>Tech Company Inc.</p>
+                                    <span class="status pending">Pending</span>
+                                </div>
+                                <div class="application-item">
+                                    <h4>Full Stack Engineer</h4>
+                                    <p>Software Solutions Ltd.</p>
+                                    <span class="status accepted">Accepted</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Edit Profile Modal -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Edit Profile</h2>
+            <form id="editProfileForm" class="profile-form">
+                <div class="form-group">
+                    <label for="editName">Full Name:</label>
+                    <input type="text" id="editName" required>
+                </div>
+                <div class="form-group">
+                    <label for="editTitle">Professional Title:</label>
+                    <input type="text" id="editTitle" required>
+                </div>
+                <div class="form-group">
+                    <label for="editLocation">Location:</label>
+                    <input type="text" id="editLocation" required>
+                </div>
+                <div class="form-group">
+                    <label for="editBio">Bio:</label>
+                    <textarea id="editBio" rows="4" required></textarea>
+                </div>
+                <button type="submit" class="btn-primary">Save Changes</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 JobPortal. All rights reserved.</p>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

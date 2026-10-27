@@ -1,85 +1,1404 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>JobPortal - Find Your Dream Job</title>
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- SEO Meta Tags -->
+  <title>Prabhunath | BCA Student, Aspiring Full-Stack Developer & Data Analytics</title>
+  <meta name="description"
+    content="Personal Portfolio of Prabhunath — BCA 2nd Year Student at Maharishi University of Information Technology, Lucknow. Skilled in C, Java, DSA, DBMS, HTML, CSS, JavaScript, and Data Analytics.">
+  <meta name="keywords"
+    content="Prabhunath, BCA Student, Maharishi University Lucknow, Full Stack Developer, Data Analytics, C, Java, DSA, DBMS, HTML, CSS, JavaScript, Portfolio">
+  <meta name="author" content="Prabhunath">
+  <meta name="robots" content="index, follow">
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:title" content="Prabhunath — Aspiring Full-Stack Developer & Data Analytics Enthusiast">
+  <meta property="og:description"
+    content="Explore projects in Full Stack Development, Data Analytics, Java, DSA, DBMS, and Web Engineering by Prabhunath (BCA 2nd Year @ MUIT Lucknow).">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/images/avatar.jpg">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+
+  <!-- FontAwesome 6 Icons CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="assets/css/style.css">
 </head>
+
 <body>
-    <!-- Navigation Bar -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <div class="logo">
-                <h1>JobPortal</h1>
-            </div>
-            <ul class="nav-links">
-                <li><a href="index.html" class="active">Home</a></li>
-                <li><a href="apply.html">Apply</a></li>
-                <li><a href="profile.html">Profile</a></li>
-            </ul>
-        </div>
-    </nav>
 
-    <!-- Hero Section -->
-    <section class="hero">
+  <!-- Background Ambient Lights & Interactive Canvas -->
+  <canvas id="particles-canvas"></canvas>
+  <div class="ambient-glow ambient-glow-1"></div>
+  <div class="ambient-glow ambient-glow-2"></div>
+
+  <!-- ===================================================================
+       HEADER & NAVIGATION BAR
+  =================================================================== -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar-container">
+      <a href="#hero" class="nav-brand" aria-label="Prabhunath Home">
+        <span class="brand-icon">P</span>
+        <span>Prabhu<span class="brand-dot">.dev</span></span>
+      </a>
+
+      <!-- Desktop & Mobile Navigation Links -->
+      <nav class="nav-menu" id="nav-menu" aria-label="Main Navigation">
+        <a href="#hero" class="nav-link active">Home</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#journey" class="nav-link">Learning Journey</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#services" class="nav-link">Capabilities</a>
+        <a href="#testimonials" class="nav-link">Feedback</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <!-- Action Items: Theme Toggle & CTA -->
+      <div class="nav-actions">
+        <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle Dark/Light Theme" title="Toggle Theme">
+          <i class="fa-solid fa-sun"></i>
+        </button>
+
+        <a href="#contact" class="btn btn-primary btn-sm">
+          <span>Contact Me</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </a>
+
+        <!-- Mobile Hamburger Toggle -->
+        <button class="mobile-toggle" id="mobile-toggle" aria-label="Open Mobile Menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================
+       MAIN CONTENT
+  =================================================================== -->
+  <main>
+    <!-- HERO SECTION -->
+    <section class="hero" id="hero">
+      <div class="container hero-grid">
         <div class="hero-content">
-            <h2>Find Your Perfect Job</h2>
-            <p>Discover amazing opportunities with top companies</p>
-        </div>
-    </section>
+          <!-- Availability Badge -->
+          <div class="status-badge">
+            <span class="status-pulse"></span>
+            <span>BCA 2nd Year • Open for Internships & Projects</span>
+          </div>
 
-    <!-- Filter Section -->
-    <section class="filter-section">
-        <div class="container">
-            <h3>Filter Jobs</h3>
-            <div class="filter-controls">
-                <div class="filter-group">
-                    <label for="searchInput">Search:</label>
-                    <input type="text" id="searchInput" placeholder="Job title or company...">
-                </div>
-                <div class="filter-group">
-                    <label for="categoryFilter">Category:</label>
-                    <select id="categoryFilter">
-                        <option value="">All Categories</option>
-                        <option value="Technology">Technology</option>
-                        <option value="Finance">Finance</option>
-                        <option value="Healthcare">Healthcare</option>
-                        <option value="Marketing">Marketing</option>
-                        <option value="Sales">Sales</option>
-                    </select>
-                </div>
-                <div class="filter-group">
-                    <label for="salaryFilter">Salary Range:</label>
-                    <select id="salaryFilter">
-                        <option value="">Any Salary</option>
-                        <option value="0-50000">$0 - $50,000</option>
-                        <option value="50000-100000">$50,000 - $100,000</option>
-                        <option value="100000-150000">$100,000 - $150,000</option>
-                        <option value="150000+">$150,000+</option>
-                    </select>
-                </div>
-                <button id="resetFilter" class="btn-secondary">Reset Filters</button>
+          <h1 class="hero-title">
+            Hi, I'm <span class="text-gradient">Prabhunath</span>
+          </h1>
+
+          <div class="hero-subtitle">
+            I am <span class="typed-text"></span><span class="typed-cursor">|</span>
+          </div>
+
+          <p class="hero-description">
+            BCA 2nd Year student at <strong>Maharishi University of Information Technology, Lucknow</strong>.
+            Aspiring Full Stack Developer & Data Analytics enthusiast, passionate about building performant web
+            applications,
+            mastering Data Structures & Algorithms (DSA), DBMS, Java, C, and solving impactful real-world challenges.
+          </p>
+
+          <div class="hero-cta-group">
+            <a href="#projects" class="btn btn-primary" id="hero-projects-btn">
+              <i class="fa-solid fa-rocket"></i>
+              <span>Explore My Work</span>
+            </a>
+            <button class="btn btn-secondary" id="hero-cv-btn">
+              <i class="fa-solid fa-file-arrow-down"></i>
+              <span>View Resume (CV)</span>
+            </button>
+          </div>
+
+          <!-- Social & Quick Contact Links -->
+          <div class="hero-socials">
+            <span class="social-label">Connect:</span>
+            <div class="social-icons-wrapper">
+              <a href="mailto:prabhunath325789@gmail.com" class="social-btn" aria-label="Send Email"
+                title="prabhunath325789@gmail.com">
+                <i class="fa-solid fa-envelope"></i>
+              </a>
+              <a href="tel:8957324925" class="social-btn" aria-label="Call Prabhunath" title="+91 8957324925">
+                <i class="fa-solid fa-phone"></i>
+              </a>
+              <a href="https://wa.me/918957324925?text=Hi%20Prabhunath,%20I%20saw%20your%20portfolio!" target="_blank"
+                rel="noopener noreferrer" class="social-btn" aria-label="WhatsApp" title="WhatsApp Chat">
+                <i class="fa-brands fa-whatsapp"></i>
+              </a>
+              <a href="https://github.com/prabhunath325789-sketch" target="_blank" rel="noopener noreferrer"
+                class="social-btn" aria-label="GitHub Profile" title="GitHub: prabhunath325789-sketch">
+                <i class="fa-brands fa-github"></i>
+              </a>
+              <a href="https://www.instagram.com/deepak_0x111?obrf=MTJ1cW1lbmRqb281OQ==" target="_blank"
+                rel="noopener noreferrer" class="social-btn" aria-label="Instagram Profile"
+                title="Instagram: @deepak_0x111">
+                <i class="fa-brands fa-instagram"></i>
+              </a>
+              <a href="https://www.linkedin.com/in/prabhunath-prajapati-2457a9314?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android"
+                target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="LinkedIn Profile"
+                title="LinkedIn: Prabhunath Prajapati">
+                <i class="fa-brands fa-linkedin-in"></i>
+              </a>
             </div>
+          </div>
         </div>
-    </section>
 
-    <!-- Job Listings Section -->
-    <section class="Jobs-section">
-        <div class="container">
-            <h3>Available Jobs</h3>
-            <div id="jobsContainer" class="jobs-grid">
-                <!-- Jobs will be loaded here by JavaScript -->
+        <!-- Hero Avatar Showcase -->
+        <div class="hero-visual">
+          <div class="avatar-frame">
+            <div class="avatar-inner">
+              <img src="assets/images/avatar.jpg" alt="Prabhunath Portrait" width="400" height="500">
             </div>
+
+            <!-- Floating Badges -->
+            <div class="floating-card floating-card-1">
+              <div class="floating-icon icon-purple">
+                <i class="fa-solid fa-graduation-cap"></i>
+              </div>
+              <div>
+                <div class="card-num text-gradient">BCA 2nd Year</div>
+                <div class="card-label">MUIT Lucknow</div>
+              </div>
+            </div>
+
+            <div class="floating-card floating-card-2">
+              <div class="floating-icon icon-cyan">
+                <i class="fa-solid fa-code"></i>
+              </div>
+              <div>
+                <div class="card-num text-gradient">Full Stack & Data</div>
+                <div class="card-label">Aspiring Developer</div>
+              </div>
+            </div>
+          </div>
         </div>
+      </div>
     </section>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <p>&copy; 2026 JobPortal. All rights reserved.</p>
-    </footer>
+    <!-- ===================================================================
+         STATS / IMPACT METRICS BAR
+    =================================================================== -->
+    <section class="stats-bar" aria-label="Statistics">
+      <div class="container stats-grid">
+        <div class="stat-item">
+          <div class="stat-number text-gradient" data-target="2">0</div>
+          <div class="stat-title">Year BCA (MUIT Lucknow)</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number text-gradient" data-target="8">0</div>
+          <div class="stat-title">Academic & Personal Projects</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number text-gradient" data-target="7">0</div>
+          <div class="stat-title">Core Skills Mastered (HTML,CSS,JS...)</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number text-gradient" data-target="100">0</div>
+          <div class="stat-title">Dedication to Problem Solving %</div>
+        </div>
+      </div>
+    </section>
 
-    <script src="data.js"></script>
-    <script src="script.js"></script>
+    <!-- ===================================================================
+         ABOUT ME SECTION
+    =================================================================== -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag"><i class="fa-solid fa-user-graduate"></i> Profile</span>
+          <h2 class="section-title">About <span class="text-gradient">Prabhunath</span></h2>
+          <p class="section-desc">Passionate learner, developer, and analytical thinker ready to create impactful
+            digital solutions.</p>
+        </div>
+
+        <div class="about-grid">
+          <!-- Code Card Showcase -->
+          <div class="about-card-visual">
+            <div class="about-code-snippet">
+              <div class="code-header">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+                <span class="code-title">prabhunath_profile.json</span>
+              </div>
+              <pre><code>{
+  <span class="code-prop">"name"</span>: <span class="code-str">"Prabhunath"</span>,
+  <span class="code-prop">"program"</span>: <span class="code-str">"BCA (Bachelor of Computer Applications)"</span>,
+  <span class="code-prop">"currentYear"</span>: <span class="code-str">"2nd Year"</span>,
+  <span class="code-prop">"university"</span>: <span class="code-str">"Maharishi University of Information Technology, Lucknow"</span>,
+  <span class="code-prop">"aspirations"</span>: [<span class="code-str">"Full Stack Developer"</span>, <span class="code-str">"Data Analytics"</span>],
+  <span class="code-prop">"coreSkills"</span>: [<span class="code-str">"C"</span>, <span class="code-str">"HTML"</span>, <span class="code-str">"CSS"</span>, <span class="code-str">"DBMS"</span>, <span class="code-str">"Java"</span>, <span class="code-str">"DSA"</span>, <span class="code-str">"JS"</span>],
+  <span class="code-prop">"openForWork"</span>: <span class="code-bool">true</span>
+}</code></pre>
+            </div>
+
+            <!-- Quick Info Pills -->
+            <div class="about-info-pills">
+              <div class="info-pill">
+                <div class="info-pill-label">University</div>
+                <div class="info-pill-value">MUIT Lucknow</div>
+              </div>
+              <div class="info-pill">
+                <div class="info-pill-label">Education</div>
+                <div class="info-pill-value">BCA 2nd Year</div>
+              </div>
+              <div class="info-pill">
+                <div class="info-pill-label">Phone</div>
+                <div class="info-pill-value">+91 8957324925</div>
+              </div>
+              <div class="info-pill">
+                <div class="info-pill-label">Location</div>
+                <div class="info-pill-value">Lucknow, UP, India</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Narrative & Highlights -->
+          <div class="about-content">
+            <p class="about-content-text">
+              I am currently pursuing my <strong>Bachelor of Computer Applications (BCA - 2nd Year)</strong> at
+              <strong>Maharishi University of Information Technology, Lucknow</strong>.
+              My objective is to become a top-tier <strong>Full Stack Developer and Data Analyst</strong> who transforms
+              complex data and business requirements into seamless, interactive web experiences.
+            </p>
+            <p class="about-content-text">
+              I enjoy strong algorithmic programming in <strong>Java and C</strong>, structuring efficient relational
+              databases with <strong>DBMS / SQL</strong>, and designing responsive, user-friendly frontend interfaces
+              with <strong>HTML, CSS, and modern JavaScript</strong>.
+            </p>
+
+            <div class="about-highlights">
+              <div class="highlight-item">
+                <div class="highlight-check"><i class="fa-solid fa-check"></i></div>
+                <div class="highlight-text">
+                  <h4>DSA & Problem Solving</h4>
+                  <p>Practicing Data Structures & Algorithms in Java and C for optimized code.</p>
+                </div>
+              </div>
+              <div class="highlight-item">
+                <div class="highlight-check"><i class="fa-solid fa-check"></i></div>
+                <div class="highlight-text">
+                  <h4>Full Stack Foundations</h4>
+                  <p>Building responsive web layouts with HTML5, CSS3, JavaScript, and backend logic.</p>
+                </div>
+              </div>
+              <div class="highlight-item">
+                <div class="highlight-check"><i class="fa-solid fa-check"></i></div>
+                <div class="highlight-text">
+                  <h4>DBMS & Database Management</h4>
+                  <p>Proficient in SQL queries, schema normalization, relational tables, and joins.</p>
+                </div>
+              </div>
+              <div class="highlight-item">
+                <div class="highlight-check"><i class="fa-solid fa-check"></i></div>
+                <div class="highlight-text">
+                  <h4>Data Analytics Drive</h4>
+                  <p>Analyzing datasets, patterns, metrics, and generating visual insights.</p>
+                </div>
+              </div>
+            </div>
+
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+              <button class="btn btn-primary" id="view-cv-btn">
+                <i class="fa-solid fa-eye"></i>
+                <span>Open Interactive CV</span>
+              </button>
+              <a href="#contact" class="btn btn-secondary">
+                <i class="fa-solid fa-paper-plane"></i>
+                <span>Get In Touch</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SKILLS & TECHNOLOGIES SECTION
+    =================================================================== -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag"><i class="fa-solid fa-layer-group"></i> My Toolbox</span>
+          <h2 class="section-title">Technical Skills & <span class="text-gradient">Proficiencies</span></h2>
+          <p class="section-desc">Core programming languages, technologies, and analytical tools in my skillset.</p>
+        </div>
+
+        <!-- Category Tabs -->
+        <div class="skills-tabs">
+          <button class="tab-btn active" data-category="all">All Skills</button>
+          <button class="tab-btn" data-category="core">Core Programming & DSA</button>
+          <button class="tab-btn" data-category="web">Web Development</button>
+          <button class="tab-btn" data-category="data">DBMS & Data Analytics</button>
+        </div>
+
+        <!-- Skills Grid with Animated Bars -->
+        <div class="skills-grid">
+          <!-- Skill 1: C -->
+          <div class="skill-card" data-category="core">
+            <div class="skill-card-top">
+              <div class="skill-icon-box" style="color: #659ad2;">
+                <i class="fa-solid fa-terminal"></i>
+              </div>
+              <span class="skill-percent">80%</span>
+            </div>
+            <h3 class="skill-name">C Programming</h3>
+            <div class="skill-experience">Procedural Logic • Pointers • Memory & File Handling</div>
+            <div class="skill-progress-bar">
+              <div class="skill-progress-fill" data-width="80"></div>
+            </div>
+          </div>
+
+          <!-- Skill 2: Java -->
+          <div class="skill-card" data-category="core">
+            <div class="skill-card-top">
+              <div class="skill-icon-box" style="color: #f89820;">
+                <i class="fa-brands fa-java"></i>
+              </div>
+              <span class="skill-percent">85%</span>
+            </div>
+            <h3 class="skill-name">Java Programming</h3>
+            <div class="skill-experience">OOP Concepts • Classes • Collections • Exception Handling</div>
+            <div class="skill-progress-bar">
+              <div class="skill-progress-fill" data-width="85"></div>
+            </div>
+          </div>
+
+          <!-- Skill 3: DSA -->
+          <div class="skill-card" data-category="core">
+            <div class="skill-card-top">
+              <div class="skill-icon-box" style="color: #ec4899;">
+                <i class="fa-solid fa-network-wired"></i>
+              </div>
+              <span class="skill-percent">85%</span>
+            </div>
+            <h3 class="skill-name">DSA (Data Structures & Algorithms)</h3>
+            <div class="skill-experience">Arrays • Linked Lists • Stacks • Queues • Searching/Sorting</div>
+            <div class="skill-progress-bar">
+              <div class="skill-progress-fill" data-width="85"></div>
+            </div>
+          </div>
+
+          <!-- Skill 4: DBMS -->
+          <div class="skill-card" data-category="data">
+            <div class="skill-card-top">
+              <div class="skill-icon-box" style="color: #336791;">
+                <i class="fa-solid fa-database"></i>
+              </div>
+              <span class="skill-percent">80%</span>
+            </div>
+            <h3 class="skill-name">DBMS & SQL</h3>
+            <div class="skill-experience">Relational Models • SQL Queries • Joins • Normalization • Keys</div>
+            <div class="skill-progress-bar">
+              <div class="skill-progress-fill" data-width="80"></div>
+            </div>
+          </div>
+
+          <!-- Skill 5: HTML5 -->
+          <div class="skill-card" data-category="web">
+            <div class="skill-card-top">
+              <div class="skill-icon-box" style="color: #e34f26;">
+                <i class="fa-brands fa-html5"></i>
+              </div>
+              <span class="skill-percent">90%</span>
+            </div>
+            <h3 class="skill-name">HTML5</h3>
+            <div class="skill-experience">Semantic Markup • Forms • SEO Foundations • Accessibility</div>
+            <div class="skill-progress-bar">
+              <div class="skill-progress-fill" data-width="90"></div>
+            </div>
+          </div>
+
+          <!-- Skill 6: CSS3 -->
+          <div class="skill-card" data-category="web">
+            <div class="skill-card-top">
+              <div class="skill-icon-box" style="color: #264de4;">
+                <i class="fa-brands fa-css3-alt"></i>
+              </div>
+              <span class="skill-percent">85%</span>
+            </div>
+            <h3 class="skill-name">CSS3 & Responsive Design</h3>
+            <div class="skill-experience">Flexbox • CSS Grid • Media Queries • Modern Glassmorphism</div>
+            <div class="skill-progress-bar">
+              <div class="skill-progress-fill" data-width="85"></div>
+            </div>
+          </div>
+
+          <!-- Skill 7: JavaScript -->
+          <div class="skill-card" data-category="web">
+            <div class="skill-card-top">
+              <div class="skill-icon-box" style="color: #f7df1e;">
+                <i class="fa-brands fa-js"></i>
+              </div>
+              <span class="skill-percent">75%</span>
+            </div>
+            <h3 class="skill-name">JavaScript (JS)</h3>
+            <div class="skill-experience">DOM Manipulation • ES6+ • Events • Async / Fetch API</div>
+            <div class="skill-progress-bar">
+              <div class="skill-progress-fill" data-width="75"></div>
+            </div>
+          </div>
+
+          <!-- Skill 8: Data Analytics -->
+          <div class="skill-card" data-category="data">
+            <div class="skill-card-top">
+              <div class="skill-icon-box" style="color: #10b981;">
+                <i class="fa-solid fa-chart-pie"></i>
+              </div>
+              <span class="skill-percent">82%</span>
+            </div>
+            <h3 class="skill-name">Data Analytics</h3>
+            <div class="skill-experience">Data Exploration • Statistical Trends • KPI Dashboards • Visuals</div>
+            <div class="skill-progress-bar">
+              <div class="skill-progress-fill" data-width="82"></div>
+            </div>
+          </div>
+
+          <!-- Skill 9: Full Stack Tools -->
+          <div class="skill-card" data-category="web">
+            <div class="skill-card-top">
+              <div class="skill-icon-box" style="color: #06b6d4;">
+                <i class="fa-solid fa-code-branch"></i>
+              </div>
+              <span class="skill-percent">80%</span>
+            </div>
+            <h3 class="skill-name">Full Stack Foundations & Git</h3>
+            <div class="skill-experience">Frontend-to-Backend Flow • GitHub • APIs • Clean Architecture</div>
+            <div class="skill-progress-bar">
+              <div class="skill-progress-fill" data-width="80"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tech Marquee Infinite Loop -->
+        <div class="tech-marquee" aria-hidden="true">
+          <div class="marquee-content">
+            <div class="tech-badge"><i class="fa-solid fa-terminal"></i> C Language</div>
+            <div class="tech-badge"><i class="fa-brands fa-java"></i> Java</div>
+            <div class="tech-badge"><i class="fa-solid fa-network-wired"></i> DSA</div>
+            <div class="tech-badge"><i class="fa-solid fa-database"></i> DBMS & SQL</div>
+            <div class="tech-badge"><i class="fa-brands fa-html5"></i> HTML5</div>
+            <div class="tech-badge"><i class="fa-brands fa-css3-alt"></i> CSS3</div>
+            <div class="tech-badge"><i class="fa-brands fa-js"></i> JavaScript</div>
+            <div class="tech-badge"><i class="fa-solid fa-chart-line"></i> Data Analytics</div>
+            <div class="tech-badge"><i class="fa-brands fa-git-alt"></i> Git & GitHub</div>
+            <!-- Repeat for seamless loop -->
+            <div class="tech-badge"><i class="fa-solid fa-terminal"></i> C Language</div>
+            <div class="tech-badge"><i class="fa-brands fa-java"></i> Java</div>
+            <div class="tech-badge"><i class="fa-solid fa-network-wired"></i> DSA</div>
+            <div class="tech-badge"><i class="fa-solid fa-database"></i> DBMS & SQL</div>
+            <div class="tech-badge"><i class="fa-brands fa-html5"></i> HTML5</div>
+            <div class="tech-badge"><i class="fa-brands fa-css3-alt"></i> CSS3</div>
+            <div class="tech-badge"><i class="fa-brands fa-js"></i> JavaScript</div>
+            <div class="tech-badge"><i class="fa-solid fa-chart-line"></i> Data Analytics</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         MY LEARNING JOURNEY & CODING MILESTONES (STUDENT LEVEL)
+    =================================================================== -->
+    <section class="section" id="journey">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag"><i class="fa-solid fa-graduation-cap"></i> Student Milestones</span>
+          <h2 class="section-title">My Learning Path & <span class="text-gradient">Milestones</span></h2>
+          <p class="section-desc">Education, practical lab training, coding problem solving, and hands-on projects at
+            Maharishi University of Information Technology, Lucknow.</p>
+        </div>
+
+        <div class="timeline-container">
+          <div class="timeline-line"></div>
+
+          <!-- Item 1: BCA 2nd Year Labs -->
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-box">
+              <span class="timeline-period">2026 - 2027 (Current)</span>
+              <h3 class="timeline-role">BCA 2nd Year — Advanced Programming & Database Labs</h3>
+              <div class="timeline-org">Maharishi University of Information Technology, Lucknow</div>
+              <p class="timeline-desc">
+                Actively learning and writing practical code for Object-Oriented Programming in Java, Relational
+                Database Management Systems (DBMS / SQL), Data Structures & Algorithms (DSA), and Full-Stack Web
+                Development.
+              </p>
+              <div class="timeline-tags">
+                <span class="timeline-tag">Java OOP</span>
+                <span class="timeline-tag">DBMS & SQL</span>
+                <span class="timeline-tag">DSA</span>
+                <span class="timeline-tag">Full Stack</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 2: Practical Projects -->
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-box">
+              <span class="timeline-period">2026 - 2027</span>
+              <h3 class="timeline-role">Practical Project Development & Lab Work</h3>
+              <div class="timeline-org">Self-Driven Learning & Course Projects</div>
+              <p class="timeline-desc">
+                Developed functional software including <strong>EduTrack</strong> (Student Management & Academic Records
+                Portal) with relational database design, and <strong>DataPulse</strong> (Sales & Business Analytics
+                Dashboard) using Chart.js & JavaScript.
+              </p>
+              <div class="timeline-tags">
+                <span class="timeline-tag">HTML5 & CSS3</span>
+                <span class="timeline-tag">JavaScript</span>
+                <span class="timeline-tag">SQL Database</span>
+                <span class="timeline-tag">Data Analytics</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 3: Algorithmic Problem Solving -->
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-box">
+              <span class="timeline-period">2025 - 2026</span>
+              <h3 class="timeline-role">DSA Problem Solving & Coding Practice</h3>
+              <div class="timeline-org">Competitive Programming & Lab Exercises</div>
+              <p class="timeline-desc">
+                Solved 150+ coding problems in C and Java covering Arrays, Strings, Searching, Sorting (Bubble,
+                Selection, Quick), Stacks, Queues, and Recursion to strengthen algorithmic thinking and problem-solving
+                skills.
+              </p>
+              <div class="timeline-tags">
+                <span class="timeline-tag">C Language</span>
+                <span class="timeline-tag">Java</span>
+                <span class="timeline-tag">Algorithms</span>
+                <span class="timeline-tag">Problem Solving</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 4: BCA 1st Year Foundations -->
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-box">
+              <span class="timeline-period">2025 - 2026</span>
+              <h3 class="timeline-role">BCA 1st Year — Computing Foundations & C Language</h3>
+              <div class="timeline-org">Maharishi University of Information Technology, Lucknow</div>
+              <p class="timeline-desc">
+                Mastered fundamentals of programming in C (pointers, structures, file handling, memory management),
+                discrete mathematics, digital logic, and foundational HTML web page creation.
+              </p>
+              <div class="timeline-tags">
+                <span class="timeline-tag">C Programming</span>
+                <span class="timeline-tag">Pointers</span>
+                <span class="timeline-tag">Computer Fundamentals</span>
+                <span class="timeline-tag">Logic Design</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 5: Intermediate / 10+2 -->
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-box">
+              <span class="timeline-period">2020 - 2024</span>
+              <h3 class="timeline-role">Intermediate (10+2 Science & Mathematics)</h3>
+              <div class="timeline-org">Higher Secondary Education</div>
+              <p class="timeline-desc">
+                Completed Intermediate with Science & Mathematics, developing deep analytical aptitude, mathematical
+                logic, and computing curiosity which led to pursuing BCA and software engineering.
+              </p>
+              <div class="timeline-tags">
+                <span class="timeline-tag">Mathematics</span>
+                <span class="timeline-tag">Science</span>
+                <span class="timeline-tag">Analytical Aptitude</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         FEATURED PROJECTS SHOWCASE
+    =================================================================== -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag"><i class="fa-solid fa-laptop-code"></i> Portfolio</span>
+          <h2 class="section-title">Featured <span class="text-gradient">Projects</span></h2>
+          <p class="section-desc">Key projects in Full Stack Development, Data Analytics, DBMS, and Algorithms.</p>
+        </div>
+
+        <!-- Filter Buttons -->
+        <div class="portfolio-filter">
+          <button class="filter-btn active" data-filter="all">All Projects</button>
+          <button class="filter-btn" data-filter="fullstack">Full Stack &amp; DBMS</button>
+          <button class="filter-btn" data-filter="analytics">Data Analytics</button>
+          <button class="filter-btn" data-filter="dsa">DSA &amp; Core</button>
+        </div>
+
+        <!-- Projects Grid -->
+        <div class="projects-grid">
+          <!-- Project Card 1: Student Management -->
+          <article class="project-card" data-category="fullstack">
+            <div class="project-image-wrap">
+              <img src="assets/images/project1.jpg" alt="EduTrack Student Management Portal" loading="lazy">
+              <span class="project-badge">Full Stack & DBMS</span>
+              <div class="project-overlay">
+                <button class="btn btn-primary btn-sm view-project-btn" data-project="edutrack">
+                  <i class="fa-solid fa-eye"></i> Case Study
+                </button>
+                <a href="https://github.com/prabhunath325789-sketch" target="_blank" rel="noopener noreferrer"
+                  class="btn btn-secondary btn-icon" aria-label="GitHub Source">
+                  <i class="fa-brands fa-github"></i>
+                </a>
+              </div>
+            </div>
+            <div class="project-content">
+              <div class="project-tags">
+                <span class="project-tag">DBMS / SQL</span>
+                <span class="project-tag">Java</span>
+                <span class="project-tag">HTML & JS</span>
+              </div>
+              <h3 class="project-title">EduTrack — Student Management & Analytics</h3>
+              <p class="project-desc">
+                Academic records and student grading system with relational SQL database schema, attendance tracker, and
+                performance reports.
+              </p>
+              <div class="project-footer">
+                <button class="project-btn-link view-project-btn" data-project="edutrack">
+                  <span>View Details</span>
+                  <i class="fa-solid fa-arrow-right"></i>
+                </button>
+                <a href="#" class="project-btn-link" target="_blank">
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project Card 2: Data Analytics Dashboard -->
+          <article class="project-card" data-category="analytics">
+            <div class="project-image-wrap">
+              <img src="assets/images/project2.jpg" alt="DataPulse Sales Analytics" loading="lazy">
+              <span class="project-badge">Data Analytics</span>
+              <div class="project-overlay">
+                <button class="btn btn-primary btn-sm view-project-btn" data-project="datapulse">
+                  <i class="fa-solid fa-eye"></i> Case Study
+                </button>
+                <a href="https://github.com/prabhunath325789-sketch" target="_blank" rel="noopener noreferrer"
+                  class="btn btn-secondary btn-icon" aria-label="GitHub Source">
+                  <i class="fa-brands fa-github"></i>
+                </a>
+              </div>
+            </div>
+            <div class="project-content">
+              <div class="project-tags">
+                <span class="project-tag">Data Analytics</span>
+                <span class="project-tag">JavaScript</span>
+                <span class="project-tag">Chart.js</span>
+              </div>
+              <h3 class="project-title">DataPulse — Sales & Business Analytics</h3>
+              <p class="project-desc">
+                Interactive data analytics dashboard visualizing sales volume, monthly revenue trends, customer
+                distributions, and KPI metrics.
+              </p>
+              <div class="project-footer">
+                <button class="project-btn-link view-project-btn" data-project="datapulse">
+                  <span>View Details</span>
+                  <i class="fa-solid fa-arrow-right"></i>
+                </button>
+                <a href="#" class="project-btn-link" target="_blank">
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project Card 3: DSA Visualizer -->
+          <article class="project-card" data-category="dsa core">
+            <div class="project-image-wrap">
+              <img src="assets/images/project3.jpg" alt="AlgoVision DSA Visualizer" loading="lazy">
+              <span class="project-badge">DSA & Algorithms</span>
+              <div class="project-overlay">
+                <button class="btn btn-primary btn-sm view-project-btn" data-project="algovision">
+                  <i class="fa-solid fa-eye"></i> Case Study
+                </button>
+                <a href="https://github.com/prabhunath325789-sketch" target="_blank" rel="noopener noreferrer"
+                  class="btn btn-secondary btn-icon" aria-label="GitHub Source">
+                  <i class="fa-brands fa-github"></i>
+                </a>
+              </div>
+            </div>
+            <div class="project-content">
+              <div class="project-tags">
+                <span class="project-tag">Java & C</span>
+                <span class="project-tag">DSA</span>
+                <span class="project-tag">JavaScript</span>
+              </div>
+              <h3 class="project-title">AlgoVision — Interactive DSA Visualizer</h3>
+              <p class="project-desc">
+                Step-by-step visualizer for core Data Structures & Algorithms including Sorting (Merge, Quick, Bubble),
+                Binary Trees, and Stacks.
+              </p>
+              <div class="project-footer">
+                <button class="project-btn-link view-project-btn" data-project="algovision">
+                  <span>View Details</span>
+                  <i class="fa-solid fa-arrow-right"></i>
+                </button>
+                <a href="#" class="project-btn-link" target="_blank">
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         CAPABILITIES & SERVICES
+    =================================================================== -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag"><i class="fa-solid fa-cubes"></i> Capabilities</span>
+          <h2 class="section-title">What I Bring to <span class="text-gradient">Your Team</span></h2>
+          <p class="section-desc">Technical competencies, enthusiasm, and problem-solving skills for software &
+            analytics roles.</p>
+        </div>
+
+        <div class="services-grid">
+          <!-- Capability 1 -->
+          <div class="service-card">
+            <div class="service-icon-box">
+              <i class="fa-solid fa-code"></i>
+            </div>
+            <h3 class="service-title">Full-Stack Web Development</h3>
+            <p class="service-desc">
+              Building responsive, semantic, and interactive web interfaces using HTML5, CSS3, and JavaScript, paired
+              with structured backend logic.
+            </p>
+            <div class="service-checklist">
+              <div class="service-check-item"><i class="fa-solid fa-check"></i> Responsive Mobile-First Design</div>
+              <div class="service-check-item"><i class="fa-solid fa-check"></i> DOM Manipulation & Dynamic Events</div>
+              <div class="service-check-item"><i class="fa-solid fa-check"></i> API Integration & Asynchronous Fetch
+              </div>
+            </div>
+          </div>
+
+          <!-- Capability 2 -->
+          <div class="service-card">
+            <div class="service-icon-box">
+              <i class="fa-solid fa-database"></i>
+            </div>
+            <h3 class="service-title">DBMS & SQL Database Design</h3>
+            <p class="service-desc">
+              Modeling relational database schemas, writing optimized SQL queries, managing tables, foreign keys, and
+              normalized data models.
+            </p>
+            <div class="service-checklist">
+              <div class="service-check-item"><i class="fa-solid fa-check"></i> Complex Queries, Joins & Subqueries
+              </div>
+              <div class="service-check-item"><i class="fa-solid fa-check"></i> Schema Normalization (1NF to 3NF)</div>
+              <div class="service-check-item"><i class="fa-solid fa-check"></i> Data Integrity & Constraint Rules</div>
+            </div>
+          </div>
+
+          <!-- Capability 3 -->
+          <div class="service-card">
+            <div class="service-icon-box">
+              <i class="fa-solid fa-chart-line"></i>
+            </div>
+            <h3 class="service-title">Data Analytics & Insights</h3>
+            <p class="service-desc">
+              Extracting insights from raw records, computing key performance metrics, and creating visual charts for
+              data-driven decisions.
+            </p>
+            <div class="service-checklist">
+              <div class="service-check-item"><i class="fa-solid fa-check"></i> Exploratory Data Analysis (EDA)</div>
+              <div class="service-check-item"><i class="fa-solid fa-check"></i> Metric Aggregations & Summary KPIs</div>
+              <div class="service-check-item"><i class="fa-solid fa-check"></i> Interactive Chart Dashboards</div>
+            </div>
+          </div>
+
+          <!-- Capability 4 -->
+          <div class="service-card">
+            <div class="service-icon-box">
+              <i class="fa-brands fa-java"></i>
+            </div>
+            <h3 class="service-title">Core Java & OOP Architecture</h3>
+            <p class="service-desc">
+              Writing clean, modular, and maintainable object-oriented programs utilizing encapsulation, inheritance,
+              interfaces, and collections.
+            </p>
+            <div class="service-checklist">
+              <div class="service-check-item"><i class="fa-solid fa-check"></i> Object-Oriented Design (OOP)</div>
+              <div class="service-check-item"><i class="fa-solid fa-check"></i> Java Collections Framework</div>
+              <div class="service-check-item"><i class="fa-solid fa-check"></i> Robust Exception Handling</div>
+            </div>
+          </div>
+
+          <!-- Capability 5 -->
+          <div class="service-card">
+            <div class="service-icon-box">
+              <i class="fa-solid fa-terminal"></i>
+            </div>
+            <h3 class="service-title">C Programming & System Logic</h3>
+            <p class="service-desc">
+              Understanding memory allocation, low-level pointers, procedural algorithm execution, and core computer
+              science fundamentals.
+            </p>
+            <div class="service-checklist">
+              <div class="service-check-item"><i class="fa-solid fa-check"></i> Pointers & Memory Management</div>
+              <div class="service-check-item"><i class="fa-solid fa-check"></i> File I/O Operations</div>
+              <div class="service-check-item"><i class="fa-solid fa-check"></i> High-Speed Procedural Logic</div>
+            </div>
+          </div>
+
+          <!-- Capability 6 -->
+          <div class="service-card">
+            <div class="service-icon-box">
+              <i class="fa-solid fa-network-wired"></i>
+            </div>
+            <h3 class="service-title">DSA & Problem Solving</h3>
+            <p class="service-desc">
+              Implementing efficient data structures (Stacks, Queues, Trees, Linked Lists) and algorithmic techniques
+              for optimal runtime and memory.
+            </p>
+            <div class="service-checklist">
+              <div class="service-check-item"><i class="fa-solid fa-check"></i> Searching & Sorting Algorithms</div>
+              <div class="service-check-item"><i class="fa-solid fa-check"></i> Time & Space Complexity Analysis</div>
+              <div class="service-check-item"><i class="fa-solid fa-check"></i> Algorithmic Thinking & Debugging</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         TESTIMONIALS & PEER FEEDBACK
+    =================================================================== -->
+    <section class="section" id="testimonials">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag"><i class="fa-solid fa-comment-dots"></i> Recommendations</span>
+          <h2 class="section-title">Mentor & Peer <span class="text-gradient">Feedback</span></h2>
+          <p class="section-desc">What professors, project teammates, and mentors say about Prabhunath's dedication.</p>
+        </div>
+
+        <div class="testimonials-slider">
+          <div class="testimonials-track" id="testimonials-track">
+            <!-- Review 1: Department HOD / Professor -->
+            <div class="testimonial-card">
+              <div class="quote-icon"><i class="fa-solid fa-quote-left"></i></div>
+              <p class="testimonial-text">
+                "Prabhunath is one of the most hardworking and disciplined BCA students at MUIT Lucknow. His conceptual
+                clarity in C and Java OOP, coupled with structured database design in DBMS, is truly commendable. A
+                dedicated learner with immense potential."
+              </p>
+              <div class="testimonial-author">
+                <div class="author-avatar">
+                  <img src="assets/images/mentor1.jpg" alt="Prof. Rajesh Sharma">
+                </div>
+                <div class="author-info">
+                  <h4>Prof. Rajesh Sharma</h4>
+                  <p>HOD (Computer Applications), MUIT Lucknow</p>
+                  <div class="rating-stars">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Review 2: College Peer / Project Teammate -->
+            <div class="testimonial-card">
+              <div class="quote-icon"><i class="fa-solid fa-quote-left"></i></div>
+              <p class="testimonial-text">
+                "Working with Prabhunath on academic projects and the EduTrack portal has been fantastic. He builds
+                crisp, responsive UI with HTML/CSS/JS and writes clean SQL queries without hassle. Always helpful and
+                reliable as a project teammate!"
+              </p>
+              <div class="testimonial-author">
+                <div class="author-avatar">
+                  <img src="assets/images/peer1.jpg" alt="Aman Verma">
+                </div>
+                <div class="author-info">
+                  <h4>Aman Verma</h4>
+                  <p>BCA 2nd Year Peer & Project Partner, MUIT Lucknow</p>
+                  <div class="rating-stars">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Review 3: Assistant Professor & Lab Mentor -->
+            <div class="testimonial-card">
+              <div class="quote-icon"><i class="fa-solid fa-quote-left"></i></div>
+              <p class="testimonial-text">
+                "Prabhunath shows remarkable curiosity in Data Structures, Algorithms (DSA), and Data Analytics. In our
+                computer lab sessions, he constantly tests edge cases and strives to optimize code performance. He has a
+                brilliant problem-solving mindset."
+              </p>
+              <div class="testimonial-author">
+                <div class="author-avatar">
+                  <img src="assets/images/mentor2.jpg" alt="Dr. Neha Srivastava">
+                </div>
+                <div class="author-info">
+                  <h4>Dr. Neha Srivastava</h4>
+                  <p>Assistant Professor & Lab Guide, MUIT Lucknow</p>
+                  <div class="rating-stars">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Review 4: Technical & Industry Mentor -->
+            <div class="testimonial-card">
+              <div class="quote-icon"><i class="fa-solid fa-quote-left"></i></div>
+              <p class="testimonial-text">
+                "Guiding Prabhunath in modern full-stack web development and Git workflows has been inspiring. His
+                regular practice on GitHub, quick absorption of tech stacks, and drive to build production-grade web
+                applications are outstanding."
+              </p>
+              <div class="testimonial-author">
+                <div class="author-avatar">
+                  <img src="assets/images/mentor3.jpg" alt="Er. Sandeep Mishra">
+                </div>
+                <div class="author-info">
+                  <h4>Er. Sandeep Mishra</h4>
+                  <p>Senior Software Engineer & Tech Mentor, Lucknow</p>
+                  <div class="rating-stars">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slider Controls -->
+          <div class="slider-controls">
+            <button class="slider-btn" id="prev-testimonial" aria-label="Previous Testimonial">
+              <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <div class="slider-dots" id="slider-dots"></div>
+            <button class="slider-btn" id="next-testimonial" aria-label="Next Testimonial">
+              <i class="fa-solid fa-chevron-right"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         INTERACTIVE CONTACT SECTION
+    =================================================================== -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag"><i class="fa-solid fa-paper-plane"></i> Contact</span>
+          <h2 class="section-title">Let's Connect & <span class="text-gradient">Collaborate</span></h2>
+          <p class="section-desc">Feel free to reach out for internship opportunities, project collaborations, or tech
+            conversations.</p>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Contact Info Cards -->
+          <div class="contact-info-panel">
+            <!-- Email -->
+            <div class="contact-card copy-trigger" data-copy="prabhunath325789@gmail.com" title="Click to copy email">
+              <div class="contact-card-icon">
+                <i class="fa-solid fa-envelope"></i>
+              </div>
+              <div class="contact-card-info">
+                <h4>Email Address</h4>
+                <p>prabhunath325789@gmail.com</p>
+                <span style="font-size: 0.75rem; color: var(--primary);"><i class="fa-regular fa-copy"></i> Click to
+                  copy</span>
+              </div>
+            </div>
+
+            <!-- Phone / WhatsApp -->
+            <div class="contact-card copy-trigger" data-copy="8957324925" title="Click to copy phone">
+              <div class="contact-card-icon">
+                <i class="fa-solid fa-phone"></i>
+              </div>
+              <div class="contact-card-info">
+                <h4>Mobile Number</h4>
+                <p>+91 8957324925</p>
+                <span style="font-size: 0.75rem; color: var(--primary);"><i class="fa-regular fa-copy"></i> Click to
+                  copy</span>
+              </div>
+            </div>
+
+            <!-- University & Location -->
+            <div class="contact-card">
+              <div class="contact-card-icon">
+                <i class="fa-solid fa-building-columns"></i>
+              </div>
+              <div class="contact-card-info">
+                <h4>University & Location</h4>
+                <p>Maharishi University of Information Technology</p>
+                <span style="font-size: 0.75rem; color: var(--accent-emerald);"><i class="fa-solid fa-location-dot"></i>
+                  Lucknow, Uttar Pradesh, India</span>
+              </div>
+            </div>
+
+            <!-- Academic Status -->
+            <div class="contact-card">
+              <div class="contact-card-icon">
+                <i class="fa-solid fa-user-check"></i>
+              </div>
+              <div class="contact-card-info">
+                <h4>Academic Status</h4>
+                <p>BCA Student (2nd Year)</p>
+                <span style="font-size: 0.75rem; color: var(--text-dim);">Open for Internships & Projects</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contact Form Panel -->
+          <div class="contact-form-panel">
+            <form id="portfolio-contact-form" novalidate>
+              <div class="form-group-row">
+                <div class="form-group">
+                  <label for="contact-name" class="form-label">Your Name *</label>
+                  <input type="text" id="contact-name" class="form-control" placeholder="e.g. Rahul Sharma" required>
+                </div>
+                <div class="form-group">
+                  <label for="contact-email" class="form-label">Your Email *</label>
+                  <input type="email" id="contact-email" class="form-control" placeholder="e.g. rahul@example.com"
+                    required>
+                </div>
+              </div>
+
+              <div class="form-group-row">
+                <div class="form-group">
+                  <label for="contact-subject" class="form-label">Subject</label>
+                  <input type="text" id="contact-subject" class="form-control"
+                    placeholder="Internship / Project Discussion">
+                </div>
+                <div class="form-group">
+                  <label for="contact-service" class="form-label">Domain of Interest</label>
+                  <select id="contact-service" class="form-control">
+                    <option value="fullstack">Full-Stack Web Development</option>
+                    <option value="analytics">Data Analytics & Reporting</option>
+                    <option value="dbms">DBMS / SQL Database Work</option>
+                    <option value="java">Java & C Programming</option>
+                    <option value="internship">Internship Opportunity</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="contact-message" class="form-label">Your Message *</label>
+                <textarea id="contact-message" class="form-control"
+                  placeholder="Hi Prabhunath, I'd like to talk about..." required></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary" id="submit-btn" style="width: 100%;">
+                <i class="fa-solid fa-paper-plane"></i>
+                <span>Send Message to Prabhunath</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================
+       FOOTER
+  =================================================================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#hero" class="nav-brand">
+            <span class="brand-icon">P</span>
+            <span>Prabhu<span class="brand-dot">.dev</span></span>
+          </a>
+          <p>
+            BCA 2nd Year Student at Maharishi University of Information Technology, Lucknow. Aspiring Full Stack
+            Developer & Data Analytics Enthusiast.
+          </p>
+          <div class="social-icons-wrapper">
+            <a href="mailto:prabhunath325789@gmail.com" class="social-btn" aria-label="Email"
+              title="prabhunath325789@gmail.com"><i class="fa-solid fa-envelope"></i></a>
+            <a href="tel:8957324925" class="social-btn" aria-label="Phone" title="+91 8957324925"><i
+                class="fa-solid fa-phone"></i></a>
+            <a href="https://wa.me/918957324925?text=Hi%20Prabhunath" target="_blank" rel="noopener noreferrer"
+              class="social-btn" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+            <a href="https://github.com/prabhunath325789-sketch" target="_blank" rel="noopener noreferrer"
+              class="social-btn" aria-label="GitHub" title="GitHub: prabhunath325789-sketch"><i
+                class="fa-brands fa-github"></i></a>
+            <a href="https://www.instagram.com/deepak_0x111?obrf=MTJ1cW1lbmRqb281OQ==" target="_blank"
+              rel="noopener noreferrer" class="social-btn" aria-label="Instagram" title="Instagram: @deepak_0x111"><i
+                class="fa-brands fa-instagram"></i></a>
+            <a href="https://www.linkedin.com/in/prabhunath-prajapati-2457a9314?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android"
+              target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="LinkedIn"
+              title="LinkedIn: Prabhunath Prajapati"><i class="fa-brands fa-linkedin-in"></i></a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Navigation</h4>
+          <div class="footer-links">
+            <a href="#hero" class="footer-link">Home</a>
+            <a href="#about" class="footer-link">About Me</a>
+            <a href="#skills" class="footer-link">Skills & Tools</a>
+            <a href="#journey" class="footer-link">Learning Journey</a>
+            <a href="#projects" class="footer-link">Projects</a>
+            <a href="#contact" class="footer-link">Contact</a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Core Skills</h4>
+          <div class="footer-links">
+            <a href="#skills" class="footer-link">C Programming</a>
+            <a href="#skills" class="footer-link">Java & OOP</a>
+            <a href="#skills" class="footer-link">DSA (Data Structures)</a>
+            <a href="#skills" class="footer-link">DBMS & SQL</a>
+            <a href="#skills" class="footer-link">HTML, CSS & JavaScript</a>
+            <a href="#skills" class="footer-link">Data Analytics</a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Contact Quick</h4>
+          <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.4rem;">
+            📞 <strong>+91 8957324925</strong>
+          </p>
+          <p style="font-size: 0.88rem; color: var(--text-dim); margin-bottom: 0.75rem;">
+            📧 <strong>prabhunath325789@gmail.com</strong>
+          </p>
+          <p style="font-size: 0.88rem; color: var(--text-dim); margin-bottom: 0.75rem;">
+            📍 MUIT, Lucknow, India
+          </p>
+          <button class="btn btn-outline btn-sm copy-trigger" data-copy="prabhunath325789@gmail.com">
+            <i class="fa-solid fa-copy"></i> Copy Email
+          </button>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>
+          &copy; <span id="year">2026</span> Prabhunath. BCA Student @ Maharishi University of Information Technology,
+          Lucknow.
+        </div>
+        <div style="display: flex; gap: 1.5rem;">
+          <a href="#hero" class="footer-link">Back to Top ↑</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================
+       PROJECT DETAIL CASE STUDY MODAL
+  =================================================================== -->
+  <div class="modal-overlay" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-body-content">
+    <div class="modal-container">
+      <button class="modal-close-btn" id="modal-close-btn" aria-label="Close Project Modal">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div id="modal-body-content">
+        <!-- Dynamically injected via JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================
+       RESUME (CV) PREVIEW MODAL
+  =================================================================== -->
+  <div class="modal-overlay" id="cv-modal" role="dialog" aria-modal="true">
+    <div class="modal-container" style="max-width: 800px;">
+      <button class="modal-close-btn" id="cv-close-btn" aria-label="Close CV Modal">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div>
+        <div
+          style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-subtle); padding-bottom: 1.25rem; margin-bottom: 1.5rem; gap: 1rem; flex-wrap: wrap;">
+          <div style="display: flex; align-items: center; gap: 1.2rem;">
+            <div
+              style="width: 64px; height: 64px; border-radius: 50%; overflow: hidden; border: 2px solid var(--primary); flex-shrink: 0; box-shadow: 0 4px 15px var(--primary-glow);">
+              <img src="assets/images/avatar.jpg" alt="Prabhunath"
+                style="width: 100%; height: 100%; object-fit: cover; object-position: top center;">
+            </div>
+            <div>
+              <h2 style="font-size: 1.85rem; margin-bottom: 0.2rem;">Curriculum Vitae</h2>
+              <p style="color: var(--text-muted); font-size: 0.92rem;">Prabhunath — BCA 2nd Year Student | MUIT Lucknow
+              </p>
+            </div>
+          </div>
+          <button class="btn btn-primary btn-sm" id="download-cv-action">
+            <i class="fa-solid fa-download"></i>
+            <span>Download PDF</span>
+          </button>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+          <div>
+            <h4
+              style="font-size: 1.05rem; color: var(--primary); margin-bottom: 0.5rem; text-transform: uppercase; font-family: var(--font-mono);">
+              Personal Summary
+            </h4>
+            <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.7;">
+              Passionate BCA 2nd Year student at Maharishi University of Information Technology (MUIT), Lucknow.
+              Aspiring Full Stack Developer and Data Analytics enthusiast with strong programming fundamentals in C,
+              Java, Data Structures & Algorithms (DSA), Relational DBMS/SQL, and modern web technologies (HTML5, CSS3,
+              JavaScript). Enthusiastic about problem-solving and developing scalable, data-driven software solutions.
+            </p>
+          </div>
+
+          <div>
+            <h4
+              style="font-size: 1.05rem; color: var(--primary); margin-bottom: 0.75rem; text-transform: uppercase; font-family: var(--font-mono);">
+              Contact & Education
+            </h4>
+            <div
+              style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; font-size: 0.92rem; color: var(--text-muted);">
+              <div><strong>Name:</strong> Prabhunath</div>
+              <div><strong>Phone:</strong> +91 8957324925</div>
+              <div><strong>Email:</strong> prabhunath325789@gmail.com</div>
+              <div><strong>Degree:</strong> BCA (2nd Year)</div>
+              <div><strong>GitHub:</strong> <a href="https://github.com/prabhunath325789-sketch" target="_blank"
+                  style="color: var(--primary);">prabhunath325789-sketch</a></div>
+              <div><strong>Instagram:</strong> <a
+                  href="https://www.instagram.com/deepak_0x111?obrf=MTJ1cW1lbmRqb281OQ==" target="_blank"
+                  style="color: var(--primary);">@deepak_0x111</a></div>
+              <div style="grid-column: span 2;"><strong>LinkedIn:</strong> <a
+                  href="https://www.linkedin.com/in/prabhunath-prajapati-2457a9314?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android"
+                  target="_blank" style="color: var(--primary);">linkedin.com/in/prabhunath-prajapati</a></div>
+              <div style="grid-column: span 2;"><strong>University:</strong> Maharishi University of Information
+                Technology, Lucknow</div>
+            </div>
+          </div>
+
+          <div>
+            <h4
+              style="font-size: 1.05rem; color: var(--primary); margin-bottom: 0.75rem; text-transform: uppercase; font-family: var(--font-mono);">
+              Technical Skills
+            </h4>
+            <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+              <span class="project-tag">C Language</span>
+              <span class="project-tag">Java</span>
+              <span class="project-tag">DSA (Data Structures & Algorithms)</span>
+              <span class="project-tag">DBMS (Database Management)</span>
+              <span class="project-tag">SQL</span>
+              <span class="project-tag">HTML5</span>
+              <span class="project-tag">CSS3</span>
+              <span class="project-tag">JavaScript (JS)</span>
+              <span class="project-tag">Data Analytics</span>
+              <span class="project-tag">Full-Stack Development</span>
+              <span class="project-tag">Git & GitHub</span>
+            </div>
+          </div>
+
+          <div>
+            <h4
+              style="font-size: 1.05rem; color: var(--primary); margin-bottom: 0.5rem; text-transform: uppercase; font-family: var(--font-mono);">
+              Key Projects
+            </h4>
+            <div
+              style="display: flex; flex-direction: column; gap: 0.75rem; font-size: 0.92rem; color: var(--text-muted);">
+              <div>
+                <strong style="color: var(--text-main);">EduTrack — Student Management & Analytics Portal</strong>
+                <p>Full-stack web application with relational SQL database schema for student attendance, grading, and
+                  performance analytics.</p>
+              </div>
+              <div>
+                <strong style="color: var(--text-main);">DataPulse — Sales & Business Analytics Dashboard</strong>
+                <p>Interactive dashboard visualizing dataset distributions, revenue growth, and key statistical
+                  indicators.</p>
+              </div>
+              <div>
+                <strong style="color: var(--text-main);">AlgoVision — Interactive DSA Visualizer</strong>
+                <p>Animated visualizer for Sorting algorithms (Quick, Merge, Bubble) and Trees written with Java and
+                  JavaScript logic.</p>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <h4
+              style="font-size: 1.05rem; color: var(--primary); margin-bottom: 0.5rem; text-transform: uppercase; font-family: var(--font-mono);">
+              Academic Timeline
+            </h4>
+            <div
+              style="display: flex; flex-direction: column; gap: 0.75rem; font-size: 0.92rem; color: var(--text-muted);">
+              <div>
+                <strong style="color: var(--text-main);">BCA 2nd Year (2026 - 2027)</strong> — Maharishi University of
+                Information Technology, Lucknow
+                <p>Advanced programming in Java, Database Management Systems (DBMS / SQL), Data Structures & Algorithms
+                  (DSA).</p>
+              </div>
+              <div>
+                <strong style="color: var(--text-main);">BCA 1st Year (2025 - 2026)</strong> — Maharishi University of
+                Information Technology, Lucknow
+                <p>Computing foundations, C Programming, problem solving logic, discrete mathematics, and HTML/CSS web
+                  design.</p>
+              </div>
+              <div>
+                <strong style="color: var(--text-main);">Intermediate (2020 - 2024)</strong> — Science & Mathematics
+                <p>Higher secondary education with analytical and mathematical aptitude.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================
+       FLOATING ACTIONS (WhatsApp & Scroll To Top)
+  =================================================================== -->
+  <a href="https://wa.me/918957324925?text=Hi%20Prabhunath,%20I%20saw%20your%20portfolio!" target="_blank"
+    rel="noopener noreferrer" class="floating-whatsapp" id="whatsapp-btn" aria-label="Chat on WhatsApp"
+    title="Direct Chat on WhatsApp (+91 8957324925)">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <button class="scroll-top-btn" id="scroll-top-btn" aria-label="Scroll to Top" title="Scroll to Top">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <!-- ===================================================================
+       SCRIPTS
+  =================================================================== -->
+  <script src="assets/js/particles.js"></script>
+  <script src="assets/js/main.js"></script>
 </body>
+
 </html>
